@@ -122,12 +122,4 @@
         <item name="cornerSizeBottomLeft">16dp</item>
         <item name="cornerSizeBottomRight">16dp</item>
     </style>
-
-    <style name="BottomSheetDialogTheme" parent="Theme.MaterialComponents.Light.BottomSheetDialog">
-        <item name="colorAccent">@color/colorPrimaryDark</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:statusBarColor">@color/colorTransparent</item>
-        <item name="android:navigationBarColor">@color/colorPrimaryDark</item>
-        <item name="android:colorBackground">@color/colorTransparent</item>
-    </style>
 </resources>

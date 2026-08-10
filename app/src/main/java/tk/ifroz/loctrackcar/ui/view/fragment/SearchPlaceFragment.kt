@@ -4,8 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE
 import android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+import androidx.core.view.WindowCompat
 import androidx.fragment.app.activityViewModels
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import tk.ifroz.loctrackcar.R
@@ -20,11 +20,6 @@ class SearchPlaceFragment : BottomSheetDialogFragment() {
 
     private val searchPlaceViewModel: SearchPlaceViewModel by activityViewModels()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setStyle(STYLE_NORMAL, R.style.BottomSheetDialogTheme)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
@@ -37,8 +32,6 @@ class SearchPlaceFragment : BottomSheetDialogFragment() {
     }
 
     private fun userInterface() {
-        dialog?.window?.setSoftInputMode(SOFT_INPUT_STATE_VISIBLE)
-
         val requestStart = getString(R.string.search_place_request_start)
         val requestEnd = getString(R.string.search_place_request_end)
         binding.searchPlaceTiet.onEditorAction(
@@ -69,6 +62,11 @@ class SearchPlaceFragment : BottomSheetDialogFragment() {
                 binding.searchPlaceTiet.setSelection(binding.searchPlaceTiet.text?.length!!)
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.let { WindowCompat.enableEdgeToEdge(it) }
     }
 
     override fun onDestroyView() {

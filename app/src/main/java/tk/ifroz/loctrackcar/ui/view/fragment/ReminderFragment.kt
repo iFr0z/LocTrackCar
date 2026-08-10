@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat.checkSelfPermission
+import androidx.core.view.WindowCompat
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.work.Data
@@ -44,11 +45,6 @@ class ReminderFragment : BottomSheetDialogFragment() {
     private val carViewModel: CarViewModel by activityViewModels()
 
     private val dateFormatter by lazy { SimpleDateFormat(DATE_PATTERN, getDefault()) }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setStyle(STYLE_NORMAL, R.style.BottomSheetDialogTheme)
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -137,6 +133,11 @@ class ReminderFragment : BottomSheetDialogFragment() {
                 }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.let { WindowCompat.enableEdgeToEdge(it) }
     }
 
     override fun onDestroyView() {
